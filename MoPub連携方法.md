@@ -28,15 +28,8 @@ repositories {
     maven { url "https://gunosy.github.io/GunosyAdNetworkSDK-Android/maven" }
 }
 dependencies {
-    implementation ('com.gunosy.android.ad.sdk:gunosy-ads-sdk:1.1.1' )
-    api  ('com.gunosy.android.ad.sdk:gunosy-ads-sdk-adapter:1.0.0' )
-}
-```
-
-`com.google.android.gms:play-services-ads` を内包しているので、すでに利用している場合は下記のように除外してください。
-```gradle
-implementation ('com.gunosy.android.ad.sdk:gunosy-ads-sdk:x.x.x' ){
-    exclude module: 'com.google.android.gms'
+    implementation ('com.gunosy.android.ad.sdk:gunosy-ads-sdk:x.x.x' )
+    api  ('com.gunosy.android.ad.sdk:gunosy-ads-sdk-adapter:x.x.x' )
 }
 ```
 
