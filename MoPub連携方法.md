@@ -35,6 +35,7 @@ dependencies {
 
 ## 手動で組み込む手順
 
+1. libs ディレクトリを作成します。
 1. gunosy-ads-sdk-x.x.x.aar をプロジェクトの libs ディレクトリに追加します。
 1. gunosy-ads-sdk-adapter-x.x.x.aar をプロジェクトの libs ディレクトリに追加します。
 1. プロジェクトのアプリケーションモジュール(app)にあるbuild.gradleのdependenciesに下記を追加します。
