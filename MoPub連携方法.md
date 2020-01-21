@@ -46,7 +46,7 @@ api fileTree(include: ['gunosy-ads-sdk-adapter-x.x.x.aar'], dir: 'libs')
 
 ## MoPubライブラリの組み込み
 1. [Getting Started](https://developers.mopub.com/docs/android/getting-started/)を参考にMoPubライブラリを導入してください。
-1. 弊社からお渡しするGunosyNativeAd.javaというMoPubのadaptorのソースコードを、配信対象のアプリの`com.mopub.nativeads`パッケージに追加します。
+1. [Initialize the MoPub SDK for Android](https://developers.mopub.com/publishers/android/initialize/)を参考にMoPubライブラリの初期化を実装してください。
 1. [Native Ads Integration](https://developers.mopub.com/docs/android/native/)を参考にMoPubの広告を表示する実装してください。  
 その際、localExtraの `MEDIA_USER_ID` をキーにした「メディアにおけるユーザー識別子」をセットしてAdの描画をするようにお願いします。
 ```java
@@ -54,6 +54,20 @@ MoPubNative moPubNative = new MoPubNative(this, MY_AD_UNIT_ID, listener);
 Map<String, Object> extras = new HashMap<>();
 extras.put(GunosyNative.MEDIA_USER_ID,"メディアにおけるユーザー識別子");
 moPubNative.setLocalExtras(extras);
+```
+
+### example
+
+InitializeにおけるGunosyのみを導入する際のexampleは以下です。
+```java
+SdkConfiguration sdkConfiguration = new SdkConfiguration.Builder(MY_AD_UNIT_ID)
+                .withAdditionalNetwork(GunosyAdapterConfiguration.class.getName())
+                .withLogLevel(MoPubLog.LogLevel.INFO)
+                .build();
+MoPub.initializeSdk(this, sdkConfiguration, new SdkInitializationListener() {
+        @Override
+        public void onInitializationFinished() {}
+});
 ```
 
 # 導通確認について
